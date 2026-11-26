@@ -157,7 +157,7 @@ Loaded via `next/font/google` in `app/layout.tsx` — no external `<link>` tag, 
 4. **Platform** — three platform pillars (repurposing, biomarker discovery, novel drug design)
 5. **Science** — three omics layers (genomics, proteomics, metabolomics) + pull-quote
 6. **Edge** — four competitive advantages vs Healx, BenevolentAI, Recursion
-7. **Team** (`Founders.tsx`) — Fatima Oyawoye (CEO), Pamilerin Idowu (CTO), Alima Oyawoye (Sequencing Lead)
+7. **Team** (`Founders.tsx`) — Fatima Oyawoye (CEO), Pamilerin Idowu (CTO), Alima Oyawoye (Founding Sequencing Lead), each with a LinkedIn link
 8. **CTA** — contact call to action with the deck's closing illustration
 9. **Footer** — links, locations, legal
 

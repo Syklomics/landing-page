@@ -1,3 +1,25 @@
+// LinkedIn profile URLs. Leave a value empty to hide that person's link.
+const LINKEDIN = {
+  fatima: "https://www.linkedin.com/in/fatima-oyawoye/",
+  pamilerin: "https://www.linkedin.com/in/pamilerin",
+  alima: "https://www.linkedin.com/in/alimat-oyawoye/",
+};
+
+function LinkedInLink({ url, name }: { url: string; name: string }) {
+  if (!url) return null;
+  return (
+    <a
+      className="founder-link"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} on LinkedIn`}
+    >
+      LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
 export default function Founders() {
   return (
     <div className="team-wrap" id="team">
@@ -15,6 +37,7 @@ export default function Founders() {
               <div>
                 <div className="founder-name">Fatima Oyawoye</div>
                 <div className="founder-role">CEO · Co-founder</div>
+                <LinkedInLink url={LINKEDIN.fatima} name="Fatima Oyawoye" />
               </div>
             </div>
             <div className="founder-bio">
@@ -34,6 +57,7 @@ export default function Founders() {
               <div>
                 <div className="founder-name">Pamilerin Idowu</div>
                 <div className="founder-role">CTO · Co-founder</div>
+                <LinkedInLink url={LINKEDIN.pamilerin} name="Pamilerin Idowu" />
               </div>
             </div>
             <div className="founder-bio">
@@ -51,7 +75,8 @@ export default function Founders() {
             <div className="founder-avatar">AO</div>
             <div>
               <div className="founder-name">Alima Oyawoye</div>
-              <div className="founder-role">Sequencing Lead</div>
+              <div className="founder-role">Founding Sequencing Lead</div>
+              <LinkedInLink url={LINKEDIN.alima} name="Alima Oyawoye" />
             </div>
           </div>
           <div className="founder-bio">

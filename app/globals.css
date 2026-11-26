@@ -571,6 +571,19 @@ section, .section-inner, .science-inner { max-width: 1200px; margin: 0 auto; }
   color: var(--magenta);
 }
 
+.founder-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--plum);
+  text-decoration: underline;
+  text-decoration-color: var(--hair-strong);
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.founder-link:hover { color: var(--magenta); text-decoration-color: var(--magenta); }
+
 .founder-bio { font-size: 16px; line-height: 1.65; color: var(--body); }
 
 /* wider team member row beneath the two founders */

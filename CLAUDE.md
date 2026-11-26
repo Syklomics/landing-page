@@ -10,14 +10,15 @@ A Next.js 15 (App Router) marketing site for Syklomics Biotechnology, deployed t
 landing-page/
 ├── app/
 │   ├── layout.tsx              ← Root layout, fonts, metadata
+│   ├── icon.png / apple-icon.png / opengraph-image.png  ← Favicon and share image (from the logo)
 │   ├── page.tsx                ← Composes all section components
 │   ├── globals.css             ← All styling (custom CSS, no Tailwind)
 │   └── components/
 │       ├── CustomCursor.tsx    ← Custom cursor + ring (client)
 │       ├── ScrollReveal.tsx    ← IntersectionObserver fade-in (client)
 │       ├── Nav.tsx             ← Fixed nav, scroll/mobile state (client)
-│       ├── Hero.tsx            ← Full-screen burgundy hero
-│       ├── HeroCells.tsx       ← Floating RBC SVGs (client, mounts after hydration)
+│       ├── Hero.tsx            ← White hero: headline, knowledge graph, three stats
+│       ├── HeroGraph.tsx       ← Knowledge-graph SVG from the pitch deck cover
 │       ├── Problem.tsx
 │       ├── Platform.tsx
 │       ├── Science.tsx
@@ -26,6 +27,7 @@ landing-page/
 │       ├── Roadmap.tsx
 │       ├── CTA.tsx
 │       └── Footer.tsx
+├── public/brand/               ← Logo files, exactly as supplied (lockup + mark)
 ├── legacy/                     ← Old static-HTML / GCP Cloud Run setup (kept for reference)
 ├── package.json
 ├── tsconfig.json
@@ -33,7 +35,7 @@ landing-page/
 └── CLAUDE.md                   ← This file
 ```
 
-Most components are server components. Only the four marked "client" above ship JS to the browser.
+Most components are server components. Only the ones marked "client" above ship JS to the browser.
 
 ---
 
@@ -105,30 +107,43 @@ You can paste any component or the relevant CSS block into a conversation with C
 
 ---
 
-## Colour Reference (Brand Palette)
+## Design System (matches the pitch deck)
 
-| Name         | Hex       | CSS variable      | Use                              |
-|--------------|-----------|-------------------|----------------------------------|
-| Deep Claret  | `#3D0D1E` | `--burg-deep`     | Darkest backgrounds, hero        |
-| Burgundy     | `#5C1A2E` | `--burg`          | Primary brand colour, CTAs       |
-| Claret       | `#7B2D42` | `--burg-mid`      | Secondary elements               |
-| Wine         | `#9B3D55` | `--burg-lite`     | Accents, borders                 |
-| Rose         | `#C46F84` | `--rose`          | Highlights, tags, chart accents  |
-| Blush        | `#E8B4C0` | `--blush`         | Light accents on dark backgrounds|
-| Petal        | `#F5DDE3` | `--petal`         | Light section backgrounds        |
-| Cream        | `#FBF7F5` | `--cream`         | Main light background            |
+The site uses the same visual system as the Syklomics pitch deck: white backgrounds, plum ink,
+one magenta accent, tinted rounded cards with hairline borders, and a soft magenta radial glow
+in one corner of the hero and the closing section. No linear gradients, no serif or italic type.
 
-All defined as CSS custom properties in `app/globals.css` under `:root`.
+### Logo
 
----
+- `public/brand/syklomics-logo.png` — full lockup (magenta mark + plum wordmark). Used in the nav and footer.
+- `public/brand/syklomics-mark.png` — mark only, plum.
+- Use the files as supplied. Never redraw, recolour, rotate or add effects to the mark.
 
-## Font Reference
+### Colours
 
-| Font                 | CSS variable       | Role                        | Weights |
-|----------------------|--------------------|-----------------------------|---------|
-| Outfit               | `--ff-display`     | Headlines, wordmark, UI     | 200, 300, 400, 500, 600, 700, 800 |
-| Cormorant Garamond   | `--ff-serif`       | Quotes, taglines, accents   | 300, 400, 500, 600 (+ italic) |
-| DM Sans              | `--ff-body`        | Body text, captions         | 300, 400, 500 (+ italic) |
+| Name        | Hex       | CSS variable    | Use                                       |
+|-------------|-----------|-----------------|-------------------------------------------|
+| Ink         | `#2E0819` | `--ink`         | Headlines, primary text                   |
+| Plum        | `#43102E` | `--plum`        | Strong secondary text                     |
+| Deep plum   | `#3D0D2B` | `--plum-deep`   | Dark emphasis panels (quote, featured card)|
+| Magenta     | `#D01070` | `--magenta`     | The single accent: labels, numbers, CTAs  |
+| Magenta dark| `#7A1240` | `--magenta-dk`  | Hover state                               |
+| Pink        | `#FF7AB8` | `--pink`        | Accent text on dark panels                |
+| Body        | `#5C4451` | `--body`        | Body copy                                 |
+| Muted       | `#8A7580` | `--muted`       | Captions                                  |
+| Stone       | `#9C8490` | `--stone`       | Quiet labels                              |
+| Surface     | `#FBF3F7` | `--surface`     | Tinted cards, footer                      |
+| Surface 2   | `#FDF8FB` | `--surface-2`   | Tinted section backgrounds                |
+
+All defined as CSS custom properties in `app/globals.css` under `:root`, along with
+`--hair` / `--hair-strong` (borders), `--shadow-*` and `--radius` (14px) / `--radius-lg` (16px).
+
+### Fonts
+
+| Font            | CSS variable     | Role                              | Weights            |
+|-----------------|------------------|-----------------------------------|--------------------|
+| Space Grotesk   | `--ff-display`   | Headlines, card titles, numbers   | 400, 500, 600, 700 |
+| Hanken Grotesk  | `--ff-body`      | Body text, labels, buttons        | 400–800            |
 
 Loaded via `next/font/google` in `app/layout.tsx` — no external `<link>` tag, no FOUT.
 
@@ -137,15 +152,14 @@ Loaded via `next/font/google` in `app/layout.tsx` — no external `<link>` tag, 
 ## Section Order (in `app/page.tsx`)
 
 1. **Nav** — fixed top bar, becomes frosted glass on scroll
-2. **Hero** — full-screen dark burgundy, animated floating RBC cells, key stats
+2. **Hero** — white, knowledge-graph illustration, three key stats from the deck
 3. **Problem** — the case for SCD drug discovery reform, four key statistics
-4. **Platform** — three platform pillars (repurposing, novel design, biomarker discovery)
+4. **Platform** — three platform pillars (repurposing, biomarker discovery, novel drug design)
 5. **Science** — three omics layers (genomics, proteomics, metabolomics) + pull-quote
 6. **Edge** — four competitive advantages vs Healx, BenevolentAI, Recursion
-7. **Founders** — Fatima Oyawoye (CEO) and Pamilerin Idowu (CTO)
-8. **Roadmap** — three-stage development timeline with cost estimates
-9. **CTA** — contact call to action
-10. **Footer** — links, locations, legal
+7. **Team** (`Founders.tsx`) — Fatima Oyawoye (CEO), Pamilerin Idowu (CTO), Alima Oyawoye (Sequencing Lead)
+8. **CTA** — contact call to action with the deck's closing illustration
+9. **Footer** — links, locations, legal
 
 ---
 

@@ -9,9 +9,8 @@ export default function Problem() {
             <h2 className="section-title reveal reveal-delay-1">
               Drug discovery is<br />
               <span className="t-light">slow, expensive,</span><br />
-              <span className="t-italic">and not intentional.</span>
+              <span className="t-accent">and not intentional.</span>
             </h2>
-            <br />
             <p className="section-body reveal reveal-delay-2">
               The current gold standard for sickle cell disease — Hydroxyurea — was an accidental discovery
               originally developed for cancer. It took decades to reach SCD patients. We asked: what if this

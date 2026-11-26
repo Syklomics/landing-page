@@ -5,7 +5,7 @@ export default function Edge() {
         <div className="section-label reveal">Our Edge</div>
         <h2 className="section-title reveal reveal-delay-1">
           What our competitors<br />
-          <span className="t-italic">don&apos;t have.</span>
+          <span className="t-accent">don&apos;t have.</span>
         </h2>
 
         <div className="diff-grid">
@@ -13,9 +13,10 @@ export default function Edge() {
             <div className="diff-index">01</div>
             <div className="diff-title">Proprietary Longitudinal Dataset</div>
             <div className="diff-body">
-              A fully integrated, multi-omics database built specifically for hemoglobinopathy — capturing
-              clinical severity, longitudinal history, treatment response, and full omics profiles on the same
-              patients. This dataset does not exist anywhere in the world today.
+              We are building a fully integrated, multi-omics dataset specifically for hemoglobinopathy,
+              starting with a longitudinal cohort in Nigeria. It will capture clinical severity, longitudinal
+              history, treatment response, and full omics profiles on the same patients. No dataset like it
+              exists anywhere in the world today.
             </div>
             <div className="diff-vs">
               Existing platforms rely on public databases like GEO and UniProt — not disease-focused,
@@ -53,9 +54,9 @@ export default function Edge() {
             <div className="diff-index">04</div>
             <div className="diff-title">Disease-First Founder Perspective</div>
             <div className="diff-body">
-              Our CEO has sickle cell disease and has spent a decade researching it. Our CTO brings the
-              bioinformatics depth. The combination of lived experience, clinical research, and technical
-              execution is extraordinarily rare in biotech.
+              Our CEO has sickle cell disease and has spent a decade researching it. Our CTO brings a
+              decade of software and data engineering. The combination of lived experience, clinical research,
+              and technical execution is extraordinarily rare in biotech.
             </div>
             <div className="diff-vs">
               The best drug for SCD shouldn&apos;t come from someone who has never met a patient with it.

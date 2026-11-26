@@ -5,7 +5,7 @@ export default function Roadmap() {
         <div className="section-label reveal">Roadmap</div>
         <h2 className="section-title reveal reveal-delay-1">
           From idea to<br />
-          <span className="t-italic">first candidates.</span>
+          <span className="t-accent">first candidates.</span>
         </h2>
 
         <div className="timeline">

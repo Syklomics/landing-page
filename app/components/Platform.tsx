@@ -7,7 +7,7 @@ export default function Platform() {
             <div className="section-label reveal">The Platform</div>
             <h2 className="section-title reveal reveal-delay-1">
               Three layers.<br />
-              <span className="t-italic">One map.</span>
+              <span className="t-accent">One map.</span>
             </h2>
           </div>
           <p className="section-body reveal reveal-delay-2">
@@ -29,19 +29,19 @@ export default function Platform() {
 
           <div className="pcard reveal reveal-delay-2">
             <div className="pcard-num">02</div>
-            <div className="pcard-title">Novel Drug Design</div>
+            <div className="pcard-title">Biomarker Discovery</div>
             <div className="pcard-body">
-              Where no suitable compound exists, generative models design new compounds for identified
-              biological targets — extending the platform beyond the existing pharmacopoeia.
+              Our longitudinal patient dataset will surface predictors of drug response and complication
+              risk — creating licensing value for pharma partners and companion diagnostic developers.
             </div>
           </div>
 
           <div className="pcard reveal reveal-delay-3">
             <div className="pcard-num">03</div>
-            <div className="pcard-title">Biomarker Discovery</div>
+            <div className="pcard-title">Novel Drug Design</div>
             <div className="pcard-body">
-              Our longitudinal patient dataset surfaces predictors of drug response and complication risk —
-              creating licensing value for pharma partners and companion diagnostic developers.
+              Longer-term target identification from integrated omics signatures unique to African SCD
+              patients — biology no competitor currently holds.
             </div>
           </div>
         </div>
